@@ -1,0 +1,25 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+uploads/
+local.db
+*.db
+node_modules/
+frontend/dist/
+*.egg-info/
+.DS_Store
+
+# Development backups
+backups/
+
+# Temporary testing files
+oversized-test.png
+test_gemini.py
+test_gemini_sdk.py
+
+frontend/src_backup/

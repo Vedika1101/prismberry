@@ -1,0 +1,50 @@
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-prismberry}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-prismberry}
+      POSTGRES_DB: ${POSTGRES_DB:-prismberry}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-prismberry}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-prismberry}:${POSTGRES_PASSWORD:-prismberry}@db:5432/${POSTGRES_DB:-prismberry}
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production-use-a-long-random-string}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_API_URL: ${LLM_API_URL:-https://generativelanguage.googleapis.com/v1beta/interactions}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.5-flash-lite}
+      VISION_API_KEY: ${VISION_API_KEY:-}
+      VISION_API_URL: ${VISION_API_URL:-https://generativelanguage.googleapis.com/v1beta/interactions}
+      VISION_MODEL: ${VISION_MODEL:-gemini-3.5-flash-lite}
+      CONFIDENCE_THRESHOLD: ${CONFIDENCE_THRESHOLD:-0.75}
+      UPLOAD_DIR: /data/uploads
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:5173}
+    volumes:
+      - uploads:/data/uploads
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  uploads:

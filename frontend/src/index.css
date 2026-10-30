@@ -1,0 +1,157 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------
+   Prismberry — Global Design System
+--------------------------------- */
+
+:root {
+  font-family: "Source Serif 4", Georgia, serif;
+  color: #1c1410;
+  background: #f6efe4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --paper: #f6efe4;
+  --surface: #fffdf9;
+  --ink: #1c1410;
+  --berry: #8f2d3a;
+  --moss: #3d5a45;
+  --muted: #82766d;
+  --border: rgba(28, 20, 16, 0.10);
+}
+
+/* Base elements */
+
+@layer base {
+  html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  ::selection {
+    background: rgba(143, 45, 58, 0.16);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--berry);
+    outline-offset: 3px;
+  }
+}
+
+/* Reusable components */
+
+@layer components {
+  .card {
+    @apply rounded-2xl border bg-white shadow-sm;
+    border-color: var(--border);
+    background: var(--surface);
+    box-shadow: 0 3px 12px rgba(28, 20, 16, 0.035);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .card-hover {
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(28, 20, 16, 0.07);
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border px-4 py-3 outline-none;
+    border-color: rgba(28, 20, 16, 0.14);
+    background: #fffdf9;
+    color: var(--ink);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .input-field:focus {
+    border-color: var(--berry);
+    box-shadow: 0 0 0 3px rgba(143, 45, 58, 0.09);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl px-5 py-3 font-medium text-white;
+    background: var(--berry);
+    transition: background 180ms ease, transform 180ms ease;
+  }
+
+  .btn-primary:hover {
+    background: #74232f;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border px-5 py-3 font-medium;
+    border-color: var(--border);
+    background: white;
+    color: var(--ink);
+    transition: background 180ms ease;
+  }
+
+  .btn-secondary:hover {
+    background: #f8f2e9;
+  }
+
+  .section-label {
+    @apply font-mono text-xs uppercase tracking-widest;
+    color: var(--muted);
+  }
+}
+
+/* Scrollbars */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(28, 20, 16, 0.22) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(28, 20, 16, 0.22);
+  border-radius: 20px;
+}
+
+/* Responsive refinements */
+
+@media (max-width: 640px) {
+  .card {
+    border-radius: 16px;
+  }
+}
